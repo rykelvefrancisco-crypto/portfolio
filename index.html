@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rykelve Francisco | Full Stack Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fontes modernas e futuristas -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Ícones para o Menu Lateral, Tecnologias e Player -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- CORE AMBIENTAL: Auras roxas em movimento e linhas de código ascendentes -->
+    <div class="bg-animation">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- PLAYER DE MÚSICA FUTURISTA (Com arquivo local garantido) -->
+    <div class="music-player">
+        <audio id="bg-audio" loop>
+            <!-- Puxa o arquivo direto da pasta do projeto sem depender de links externos -->
+            <source src="musica.mp3" type="audio/mpeg">
+            Seu navegador não suporta áudio.
+        </audio>
+        <button id="music-toggle" class="btn-music">
+            <div class="audio-waves" id="audio-waves">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <span id="music-text">PLAY // 333 _ LOFI_VIBES</span>
+        </button>
+    </div>
+
+    <!-- MENU LATERAL DIREITO FIXO -->
+    <nav class="sidebar-menu">
+        <ul>
+            <li>
+                <a href="#home" class="menu-item active">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/rykelvefrancisco-crypto" target="_blank" class="menu-item">
+                    <i class="fa-solid fa-cubes"></i>
+                    <span>Projetos</span>
+                </a>
+            </li>
+            <li>
+                <a href="#sobre" class="menu-item">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Sobre</span>
+                </a>
+            </li>
+            <li>
+                <a href="#contato" class="menu-item">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Contato</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL (Alinhado à esquerda) -->
+    <div class="main-content">
+        
+        <!-- SEÇÃO HOME -->
+        <section id="home" class="page-section">
+            <div class="terminal-status">
+                <span class="pulse-dot"></span> SYSTEM_STATUS: ONLINE // NORTH_AMERICA_NODE
+            </div>
+
+            <h1 class="main-title">Rykelve Francisco</h1>
+            <h2 class="subtitle">Full Stack Developer</h2>
+            
+            <p class="bio-text">
+                Desenvolvedor Full Stack focado na criação de aplicações web modernas, escaláveis e de alta performance. 
+                Especializado em unir arquiteturas de back-end robustas com interfaces de front-end intuitivas, responsivas 
+                e com visual futurista. Transformando linhas de código em soluções digitais completas.
+            </p>
+
+            <!-- Links Rápidos com Efeito Clean -->
+            <div class="inline-links">
+                <a href="https://github.com/rykelvefrancisco-crypto" target="_blank" class="text-link">
+                    <i class="fa-brands fa-github"></i> github.com/rykelvefrancisco-crypto
+                </a>
+                <a href="https://www.linkedin.com/in/rykelve-francisco-6ab598417" target="_blank" class="text-link">
+                    <i class="fa-brands fa-linkedin"></i> linkedin/rykelve-francisco
+                </a>
+            </div>
+
+            <!-- Painel de Tecnologias -->
+            <div class="tech-panel">
+                <div class="tech-badge"><i class="fa-brands fa-html5"></i> Front-End Architecture</div>
+                <div class="tech-badge"><i class="fa-brands fa-node-js"></i> Backend Engines</div>
+                <div class="tech-badge"><i class="fa-solid fa-database"></i> Database Optimization</div>
+                <div class="tech-badge"><i class="fa-solid fa-shield-halved"></i> Crypto & Security</div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE MIM -->
+        <section id="sobre" class="page-section">
+            <div class="section-header">
+                <span class="section-number">01 //</span>
+                <h3 class="section-title">Sobre mim</h3>
+            </div>
+            
+            <p class="section-desc">
+                Construo ecossistemas digitais completos ponta a ponta. No Front-end, foco em criar experiências de usuário fluidas, dinâmicas e com alta taxa de conversão visual. No Back-end, projeto arquiteturas limpas, seguras e prontas para suportar demandas complexas de dados. Sempre explorando novas tecnologias e focado em engenharia de software de alto nível.
+            </p>
+
+            <!-- Painel estilo Terminal de Código -->
+            <div class="code-terminal-box">
+                <div class="terminal-header">
+                    <span class="circle red"></span>
+                    <span class="circle yellow"></span>
+                    <span class="circle green"></span>
+                    <span class="terminal-title">rykelve_core.sh</span>
+                </div>
+                <div class="terminal-body">
+                    <p><span class="code-purple">const</span> developer = {</p>
+                    <p class="indent">name: <span class="code-green">'Rykelve Francisco'</span>,</p>
+                    <p class="indent">stack: [<span class="code-green">'JavaScript'</span>, <span class="code-green">'NodeJS'</span>, <span class="code-green">'SQL/NoSQL'</span>],</p>
+                    <p class="indent">mission: <span class="code-green">'Criar sites e aplicativos de alto desempenho'</span></p>
+                    <p>};</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO CONTATO -->
+        <section id="contato" class="page-section">
+            <div class="section-header">
+                <span class="section-number">02 //</span>
+                <h3 class="section-title">Abrir Canal de Comunicação</h3>
+            </div>
+            
+            <p class="section-desc">
+                Gostou do meu perfil ou precisa de uma solução robusta para o seu negócio? Entre em contato agora através de um dos canais abaixo.
+            </p>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/5583998538566" target="_blank" class="btn-glow purple">
+                    <i class="fa-brands fa-whatsapp"></i> CONectar via whatsapp
+                </a>
+                <a href="mailto:rykelvefrancisco7@gmail.com" class="btn-glow gray">
+                    <i class="fa-solid fa-envelope"></i> requisitar e-mail
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script para controlar o Player de Áudio -->
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const toggleBtn = document.getElementById('music-toggle');
+        const waves = document.getElementById('audio-waves');
+        const text = document.getElementById('music-text');
+
+        toggleBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                waves.classList.add('playing');
+                text.innerText = 'PAUSE // 333 _ LOFI_VIBES';
+                text.style.color = '#c77dff';
+            } else {
+                audio.pause();
+                waves.classList.remove('playing');
+                text.innerText = 'PLAY // 333 _ LOFI_VIBES';
+                text.style.color = '#ffffff';
+            }
+        });
+    </script>
+</body>
+</html>
