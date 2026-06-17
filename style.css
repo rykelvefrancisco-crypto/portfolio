@@ -1,0 +1,430 @@
+/* Paleta de Cores Roxo Futurista de Alta Densidade */
+:root {
+    --bg-dark: #050209;        /* Fundo nobre ultra escuro */
+    --purple-deep: #4d0fa3;    /* Roxo elétrico profundo */
+    --purple-main: #7b2cbf;    /* Roxo ativo */
+    --purple-neon: #b5179e;    /* Magenta/Neon vibrante */
+    --purple-light: #e0aaff;   /* Iluminação clara */
+    --text-pure: #ffffff;
+    --text-muted: #8b8098;     /* Texto cinza arroxeado */
+}
+
+/* Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-pure);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- AMBIENTE VISUAL FLUIDO (MOVIMENTOS INTENSOS NO FUNDO) --- */
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Orbes Dinâmicas que se movem, mudam de tamanho e rotacionam */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.35;
+    mix-blend-mode: screen;
+}
+
+.orb-1 {
+    width: 700px;
+    height: 700px;
+    background: var(--purple-deep);
+    top: -20%;
+    left: -10%;
+    animation: aurora-1 20s infinite alternate ease-in-out;
+}
+
+.orb-2 {
+    width: 600px;
+    height: 600px;
+    background: var(--purple-neon);
+    bottom: -10%;
+    right: -10%;
+    animation: aurora-2 15s infinite alternate ease-in-out;
+}
+
+.orb-3 {
+    width: 450px;
+    height: 450px;
+    background: var(--purple-main);
+    top: 35%;
+    left: 40%;
+    animation: aurora-3 25s infinite linear;
+}
+
+/* Malha Digital Cyberpunk no fundo (Linhas verticais) */
+.cyber-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(11, 4, 22, 0) 95%, rgba(181, 23, 158, 0.05) 95%),
+                linear-gradient(90deg, rgba(11, 4, 22, 0) 95%, rgba(181, 23, 158, 0.05) 95%);
+    background-size: 40px 40px;
+    opacity: 0.7;
+}
+
+/* Animações Complexas de Movimento das Luzes */
+@keyframes aurora-1 {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); background: var(--purple-deep); }
+    50% { transform: translate(120px, 80px) rotate(180deg) scale(1.2); background: var(--purple-main); }
+    100% { transform: translate(-40px, 150px) rotate(360deg) scale(0.95); }
+}
+
+@keyframes aurora-2 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-150px, -90px) scale(1.3); background: var(--purple-deep); }
+    100% { transform: translate(60px, -40px) scale(0.85); }
+}
+
+@keyframes aurora-3 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-50px, 50px) scale(1.1); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* --- INDICADORES DE CONTEXTO --- */
+.terminal-status {
+    font-size: 0.8rem;
+    color: var(--purple-light);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #00ff66;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff66;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+/* --- PLAYER DE MÚSICA FLUTUANTE --- */
+.music-player {
+    position: fixed;
+    bottom: 30px;
+    left: 40px;
+    z-index: 150;
+}
+
+.btn-music {
+    background: rgba(13, 7, 23, 0.7);
+    border: 1px solid rgba(123, 44, 191, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 12px 20px;
+    border-radius: 30px;
+    color: var(--text-pure);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-music:hover {
+    border-color: var(--purple-neon);
+    box-shadow: 0 0 15px rgba(181, 23, 158, 0.4);
+    transform: translateY(-2px);
+}
+
+.audio-waves {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    width: 20px;
+    height: 15px;
+}
+
+.audio-waves span {
+    display: block;
+    width: 3px;
+    height: 3px;
+    background-color: var(--purple-light);
+    border-radius: 2px;
+    transition: height 0.2s ease;
+}
+
+.audio-waves.playing span {
+    animation: bounce 0.8s ease infinite alternate;
+}
+
+.audio-waves.playing span:nth-child(2) { animation-delay: 0.2s; }
+.audio-waves.playing span:nth-child(3) { animation-delay: 0.4s; }
+.audio-waves.playing span:nth-child(4) { animation-delay: 0.1s; }
+
+@keyframes bounce {
+    100% { height: 15px; background-color: var(--purple-neon); }
+}
+
+/* --- MENU LATERAL FIXO (DIREITA) --- */
+.sidebar-menu {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: 95px;
+    background: rgba(5, 2, 9, 0.6);
+    border-left: 1px solid rgba(123, 44, 191, 0.25);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.sidebar-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    list-style: none;
+    align-items: center;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.menu-item i { font-size: 1.3rem; }
+.menu-item span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.menu-item:hover, .menu-item.active {
+    color: var(--text-pure);
+    text-shadow: 0 0 12px var(--purple-light);
+    transform: translateY(-2px);
+}
+
+/* --- CONTEÚDO EM BLOCOS (ESQUERDA) --- */
+.main-content {
+    max-width: 850px;
+    width: calc(100% - 130px);
+    padding: 40px;
+    margin-left: 6%;
+}
+
+.page-section {
+    min-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 0;
+    border-bottom: 1px solid rgba(123, 44, 191, 0.1);
+}
+
+.main-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #ffffff 40%, var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: var(--purple-main);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.bio-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.inline-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.text-link {
+    color: var(--purple-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.2s;
+}
+
+.text-link:hover { opacity: 0.8; }
+
+.tech-panel {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.tech-badge {
+    background: rgba(123, 44, 191, 0.1);
+    border: 1px solid rgba(123, 44, 191, 0.25);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.section-number {
+    font-size: 1.2rem;
+    color: var(--purple-neon);
+    font-weight: 700;
+}
+
+.section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.section-desc {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.code-terminal-box {
+    background: #0d0717;
+    border: 1px solid rgba(123, 44, 191, 0.3);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 650px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.terminal-header {
+    background: #130a21;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(123, 44, 191, 0.15);
+}
+
+.circle { width: 10px; height: 10px; border-radius: 50%; }
+.circle.red { background: #ff5f56; }
+.circle.yellow { background: #ffbd2e; }
+.circle.green { background: #27c93f; }
+.terminal-title { font-size: 0.8rem; color: var(--text-muted); margin-left: 10px; }
+
+.terminal-body { padding: 20px; font-family: 'Courier New', Courier, monospace; font-size: 0.95rem; text-align: left; line-height: 1.6; }
+.indent { margin-left: 20px; }
+.code-purple { color: #c77dff; }
+.code-green { color: #00ff66; }
+
+/* BOTÕES DE CONTATO */
+.contact-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+.btn-glow {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-glow.purple {
+    background: var(--purple-main);
+    color: white;
+    box-shadow: 0 0 20px rgba(123, 44, 191, 0.4);
+}
+
+.btn-glow.purple:hover {
+    background: var(--purple-neon);
+    box-shadow: 0 0 30px rgba(181, 23, 158, 0.6);
+    transform: translateY(-3px);
+}
+
+.btn-glow.gray {
+    background: #11091f;
+    color: var(--text-pure);
+    border: 1px solid rgba(123, 44, 191, 0.4);
+}
+
+.btn-glow.gray:hover {
+    border-color: var(--purple-light);
+    box-shadow: 0 0 20px rgba(224, 170, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Responsividade Celular e Player de Música */
+@media (max-width: 768px) {
+    .sidebar-menu { bottom: 0; top: auto; width: 100%; height: 75px; border-left: none; border-top: 1px solid rgba(123, 44, 191, 0.25); }
+    .sidebar-menu ul { flex-direction: row; width: 100%; justify-content: space-around; }
+    .main-content { width: 100%; padding: 30px 20px 100px 20px; margin-left: 0; }
+    .main-title { font-size: 2.8rem; }
+    .music-player { bottom: 95px; left: 20px; }
+}
